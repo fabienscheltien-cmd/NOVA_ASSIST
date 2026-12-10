@@ -20,6 +20,7 @@ import { Route as AuthenticatedFichesRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedLivretsRouteImport } from './routes/_authenticated/livrets'
 import { Route as AuthenticatedQuestionsRouteImport } from './routes/_authenticated/questions'
 import { Route as AuthenticatedSitesRouteImport } from './routes/_authenticated/sites'
+import { Route as ApiPublicComptesSupprimerRouteImport } from './routes/api/public/comptes/supprimer'
 import { Route as ApiPublicSitesSyncRouteImport } from './routes/api/public/sites/sync'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
@@ -76,6 +77,12 @@ const AuthenticatedSitesRoute = AuthenticatedSitesRouteImport.update({
   path: '/sites',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicComptesSupprimerRoute =
+  ApiPublicComptesSupprimerRouteImport.update({
+    id: '/api/public/comptes/supprimer',
+    path: '/api/public/comptes/supprimer',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicSitesSyncRoute = ApiPublicSitesSyncRouteImport.update({
   id: '/api/public/sites/sync',
   path: '/api/public/sites/sync',
@@ -93,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/livrets': typeof AuthenticatedLivretsRoute
   '/questions': typeof AuthenticatedQuestionsRoute
   '/sites': typeof AuthenticatedSitesRoute
+  '/api/public/comptes/supprimer': typeof ApiPublicComptesSupprimerRoute
   '/api/public/sites/sync': typeof ApiPublicSitesSyncRoute
 }
 export interface FileRoutesByTo {
@@ -106,6 +114,7 @@ export interface FileRoutesByTo {
   '/questions': typeof AuthenticatedQuestionsRoute
   '/sites': typeof AuthenticatedSitesRoute
   '/': typeof AuthenticatedIndexRoute
+  '/api/public/comptes/supprimer': typeof ApiPublicComptesSupprimerRoute
   '/api/public/sites/sync': typeof ApiPublicSitesSyncRoute
 }
 export interface FileRoutesById {
@@ -121,6 +130,7 @@ export interface FileRoutesById {
   '/_authenticated/questions': typeof AuthenticatedQuestionsRoute
   '/_authenticated/sites': typeof AuthenticatedSitesRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/api/public/comptes/supprimer': typeof ApiPublicComptesSupprimerRoute
   '/api/public/sites/sync': typeof ApiPublicSitesSyncRoute
 }
 export interface FileRouteTypes {
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
     | '/livrets'
     | '/questions'
     | '/sites'
+    | '/api/public/comptes/supprimer'
     | '/api/public/sites/sync'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -149,6 +160,7 @@ export interface FileRouteTypes {
     | '/questions'
     | '/sites'
     | '/'
+    | '/api/public/comptes/supprimer'
     | '/api/public/sites/sync'
   id:
     | '__root__'
@@ -163,6 +175,7 @@ export interface FileRouteTypes {
     | '/_authenticated/questions'
     | '/_authenticated/sites'
     | '/_authenticated/'
+    | '/api/public/comptes/supprimer'
     | '/api/public/sites/sync'
   fileRoutesById: FileRoutesById
 }
@@ -171,6 +184,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ConnexionStoreRoute: typeof ConnexionStoreRoute
   SessionRoute: typeof SessionRoute
+  ApiPublicComptesSupprimerRoute: typeof ApiPublicComptesSupprimerRoute
   ApiPublicSitesSyncRoute: typeof ApiPublicSitesSyncRoute
 }
 
@@ -253,6 +267,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSitesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/comptes/supprimer': {
+      id: '/api/public/comptes/supprimer'
+      path: '/api/public/comptes/supprimer'
+      fullPath: '/api/public/comptes/supprimer'
+      preLoaderRoute: typeof ApiPublicComptesSupprimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/sites/sync': {
       id: '/api/public/sites/sync'
       path: '/api/public/sites/sync'
@@ -291,6 +312,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ConnexionStoreRoute: ConnexionStoreRoute,
   SessionRoute: SessionRoute,
+  ApiPublicComptesSupprimerRoute: ApiPublicComptesSupprimerRoute,
   ApiPublicSitesSyncRoute: ApiPublicSitesSyncRoute,
 }
 export const routeTree = rootRouteImport
