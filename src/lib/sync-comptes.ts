@@ -15,7 +15,7 @@ function b64url(o: Uint8Array): string {
   for (const x of o) s += String.fromCharCode(x);
   return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
-async function hmac(cle: Uint8Array, texte: string): Promise<Uint8Array> {
+async function hmac(cle: Uint8Array<ArrayBuffer>, texte: string): Promise<Uint8Array<ArrayBuffer>> {
   const k = await crypto.subtle.importKey("raw", cle, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(texte)));
 }
@@ -27,7 +27,7 @@ export function moisAcceptes(maintenant: number): string[] {
   const prec = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 1));
   return [mois(d), mois(prec)];
 }
-export async function deriverCleMois(secret: string, m: string): Promise<Uint8Array> {
+export async function deriverCleMois(secret: string, m: string): Promise<Uint8Array<ArrayBuffer>> {
   return hmac(enc.encode(secret), m);
 }
 export async function signerComptes(secret: string, m: string, horodatage: string, corps: string) {
