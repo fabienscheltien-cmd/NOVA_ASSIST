@@ -109,13 +109,13 @@ function Layout() {
           <>
             {admin && (sites ?? []).length > 0 && (
               <select
-                className="select"
+                className="select" style={{ color: "#fff", backgroundColor: "transparent", borderColor: "rgba(255,255,255,0.5)" }}
                 aria-label="Site"
                 value={siteId ?? ""}
                 onChange={(e) => choisirSite(e.target.value)}
               >
                 {(sites ?? []).map((s) => (
-                  <option key={s.id} value={s.id}>
+                  <option key={s.id} value={s.id} style={{ color: "#fff", backgroundColor: "#0f1f3d" }}>
                     Site {s.nom}
                   </option>
                 ))}
