@@ -45,6 +45,7 @@ function Layout() {
   const siteAdmin = (sites ?? []).find((s) => s.id === choisi) ?? (sites ?? [])[0] ?? null;
   const siteId = admin ? (siteAdmin?.id ?? null) : (profil?.siteId ?? null);
   const siteNom = admin ? (siteAdmin?.nom ?? null) : (profil?.siteNom ?? null);
+  const siteLogo = admin ? (siteAdmin?.logo_url ?? null) : (profil?.siteLogo ?? null);
 
   const { data: compteurs } = useQuery({
     queryKey: ["compteurs", siteId],
@@ -107,6 +108,14 @@ function Layout() {
       <EnTete
         actions={
           <>
+            {siteLogo && (
+              <img
+                src={siteLogo}
+                alt={siteNom ? `Logo ${siteNom}` : "Logo du site"}
+                style={{ height: 28, width: "auto", maxWidth: 96, objectFit: "contain", borderRadius: 4 }}
+              />
+            )}
+            {!admin && siteNom && <span style={{ color: "#fff" }}>{siteNom}</span>}
             {admin && (sites ?? []).length > 0 && (
               <select
                 className="select" style={{ color: "#fff", backgroundColor: "transparent", borderColor: "rgba(255,255,255,0.5)" }}
@@ -171,6 +180,10 @@ function Layout() {
             </div>
           ) : !espace ? (
             <div className="loading">Chargement…</div>
+          ) : profil?.siteInactif && !admin ? (
+            <div className="glass empty">
+              Votre site est désactivé : Assist n'est plus accessible. Contactez l'administratrice NOVA.
+            </div>
           ) : !siteId && !admin ? (
             <div className="glass empty">
               Votre compte n'est rattaché à aucun site. Contactez l'administratrice NOVA.

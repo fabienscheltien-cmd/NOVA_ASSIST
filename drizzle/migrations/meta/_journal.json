@@ -8,6 +8,13 @@
       "when": 1795371829887,
       "tag": "0000_nova_assist_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797069981336,
+      "tag": "0001_sites_fiche_actif",
+      "breakpoints": true
     }
   ]
 }

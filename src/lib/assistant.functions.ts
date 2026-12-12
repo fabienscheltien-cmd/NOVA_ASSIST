@@ -11,16 +11,21 @@ export const monProfil = createServerFn({ method: "GET" })
     const admin = await estSuperAdmin(context.supabase, context.userId);
     const { data: membre } = await context.supabase
       .from("site_members")
-      .select("site_id, sites(nom)")
+      .select("site_id, sites(nom, logo_url, actif)")
       .eq("user_id", context.userId)
       .maybeSingle();
-    const site = (membre?.sites as unknown as { nom: string } | null) ?? null;
+    // Un site désactivé n'est plus lisible par l'accueil (RLS) : le compte ne peut plus ouvrir Assist.
+    const site =
+      (membre?.sites as unknown as { nom: string; logo_url: string | null; actif: boolean } | null) ?? null;
+    const actif = !!site && site.actif;
     return {
       userId: context.userId,
       email: (context.claims as { email?: string }).email ?? "",
       estSuperAdmin: admin,
-      siteId: membre?.site_id ?? null,
-      siteNom: site?.nom ?? null,
+      siteId: actif ? (membre?.site_id ?? null) : null,
+      siteNom: actif ? (site?.nom ?? null) : null,
+      siteLogo: actif ? (site?.logo_url ?? null) : null,
+      siteInactif: !!membre && !actif,
     };
   });
 
@@ -30,7 +35,8 @@ export const listerSites = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     const { data, error } = await context.supabase
       .from("sites")
-      .select("id, nom, ville")
+      .select("id, nom, ville, logo_url")
+      .eq("actif", true)
       .order("nom");
     if (error) throw new Error("Lecture des sites impossible.");
     return data ?? [];

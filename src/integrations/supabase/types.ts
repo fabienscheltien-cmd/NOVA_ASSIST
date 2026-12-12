@@ -20,18 +20,19 @@ export type Database = {
           description: string
           id: string
           site_id: string
-          sources: Json
+          sources: NonNullable<Json>
           statut: string
           titre: string
           traitee_at: string | null
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
           id?: string
           site_id: string
-          sources?: Json
+          sources?: NonNullable<Json>
           statut?: string
           titre: string
           traitee_at?: string | null
@@ -42,7 +43,7 @@ export type Database = {
           description?: string
           id?: string
           site_id?: string
-          sources?: Json
+          sources?: NonNullable<Json>
           statut?: string
           titre?: string
           traitee_at?: string | null
@@ -67,6 +68,7 @@ export type Database = {
           reponse: string
           site_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -103,7 +105,7 @@ export type Database = {
       fiches_reflexes: {
         Row: {
           created_at: string
-          etapes: Json
+          etapes: NonNullable<Json>
           id: string
           livret_id: string
           ordre: number
@@ -114,9 +116,10 @@ export type Database = {
           titre: string
           validee_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          etapes?: Json
+          etapes?: NonNullable<Json>
           id?: string
           livret_id: string
           ordre?: number
@@ -129,7 +132,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          etapes?: Json
+          etapes?: NonNullable<Json>
           id?: string
           livret_id?: string
           ordre?: number
@@ -159,15 +162,16 @@ export type Database = {
       }
       livret_pages: {
         Row: {
-          contenu: Json
+          contenu: NonNullable<Json>
           id: string
           livret_id: string
           numero: number
           texte_brut: string
           titre: string | null
         }
+        ComputedFields: never
         Insert: {
-          contenu?: Json
+          contenu?: NonNullable<Json>
           id?: string
           livret_id: string
           numero: number
@@ -175,7 +179,7 @@ export type Database = {
           titre?: string | null
         }
         Update: {
-          contenu?: Json
+          contenu?: NonNullable<Json>
           id?: string
           livret_id?: string
           numero?: number
@@ -207,6 +211,7 @@ export type Database = {
           titre: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avertissement?: string | null
           controle?: Json | null
@@ -257,6 +262,7 @@ export type Database = {
           traitee_at: string | null
           traitee_par: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -294,6 +300,7 @@ export type Database = {
           site_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           site_id: string
           user_id: string
@@ -314,20 +321,36 @@ export type Database = {
       }
       sites: {
         Row: {
+          actif: boolean
+          adresse: string | null
+          code_postal: string | null
           created_at: string
+          email_accueil: string | null
           id: string
+          logo_url: string | null
           nom: string
           ville: string | null
         }
+        ComputedFields: never
         Insert: {
+          actif?: boolean
+          adresse?: string | null
+          code_postal?: string | null
           created_at?: string
+          email_accueil?: string | null
           id?: string
+          logo_url?: string | null
           nom: string
           ville?: string | null
         }
         Update: {
+          actif?: boolean
+          adresse?: string | null
+          code_postal?: string | null
           created_at?: string
+          email_accueil?: string | null
           id?: string
+          logo_url?: string | null
           nom?: string
           ville?: string | null
         }
@@ -338,6 +361,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
